@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import clsx from "clsx";
 import { Button } from "@/components/ui/Button";
 import { pickTextColors } from "@/lib/contrast";
+import { sameTabInternalLinks } from "@/lib/html";
 import type { TestoLiberoBlockData } from "@/lib/types";
 
 /**
@@ -41,7 +42,7 @@ export function TestoLibero({ data }: { data: TestoLiberoBlockData }) {
           <div
             style={colors ? { color: colors.muted } : undefined}
             className="prose-editor text-foreground-muted"
-            dangerouslySetInnerHTML={{ __html: data.body }}
+            dangerouslySetInnerHTML={{ __html: sameTabInternalLinks(data.body) }}
           />
         ) : null}
         {data.ctaLabel && data.ctaHref ? (
