@@ -239,10 +239,12 @@ try {
       if (i.verdict === "PASS") indicizzate.push(path);
       else nonIndicizzate.push(`${path} (${i.coverageState})`);
       if (i.verdict === "FAIL") add(problemi, `Google segnala un errore su ${path}: ${i.coverageState}`);
-    } catch {
+    } catch (e) {
       // Quota o errore temporaneo di Google: la pagina non è stata
       // controllata oggi, il che NON significa che sia stata tolta.
       nonVerificate.push(url.replace(BASE, "") || "/");
+      const motivo = String(e.code ?? e.message ?? "sconosciuto").slice(0, 60);
+      (metriche.errori_google ??= {})[motivo] = (metriche.errori_google[motivo] ?? 0) + 1;
     }
   }
   metriche.indicizzate = indicizzate;
@@ -344,11 +346,30 @@ if (previous && urls.length === 0) {
   for (const p of prevIdx) {
     if (nonVerificateOggi.has(p)) metriche.indicizzate?.push(p);
   }
+  // Pagine non verificate oggi e mai indicizzate: si tiene lo stato di ieri,
+  // così non spariscono dal report.
+  for (const p of nonVerificateOggi) {
+    if (prevIdx.has(p)) continue;
+    const ieri = (previous.metriche?.non_indicizzate ?? []).find((s) => s.startsWith(`${p} (`));
+    metriche.non_indicizzate?.push(ieri ?? `${p} (non ancora verificata da Google)`);
+  }
   if (nuove.length) novita.push(`Nuove pagine indicizzate: ${nuove.join(", ")}`);
   if (perse.length) add(problemi, `Pagine non più indicizzate: ${perse.join(", ")}`);
   const prevProblemi = new Set(previous.problemi ?? []);
   const risolti = [...prevProblemi].filter((p) => !problemi.includes(p));
   if (risolti.length) novita.push(`Problemi risolti: ${risolti.join("; ")}`);
+}
+
+// Pagine di contenuto che Google non ha ancora in indice (privacy e cookie
+// policy escluse: lì non serve).
+const daIndicizzare = (metriche.non_indicizzate ?? [])
+  .map((s) => s.split(" (")[0])
+  .filter((p) => !["/privacy-policy", "/cookie-policy"].includes(p));
+if (daIndicizzare.length) {
+  add(
+    avvisi,
+    `Pagine non ancora su Google: ${daIndicizzare.join(", ")}. In Search Console: Controllo URL, incolla l'indirizzo, "Richiedi indicizzazione"`,
+  );
 }
 
 const result = {
