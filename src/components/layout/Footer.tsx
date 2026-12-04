@@ -7,7 +7,9 @@ import { formatPhone, phoneHref, whatsappHref } from "@/lib/phone";
 const SOCIAL_LABELS: Record<string, string> = { google: "Recensioni Google" };
 
 const colTitle = "font-display mb-4 text-sm font-semibold text-foreground";
-const colLink = "link-draw w-max text-sm text-foreground-muted transition-colors hover:text-foreground";
+// -my-1 py-1: area di tocco di almeno 28 px su telefono (WCAG 2.5.8)
+// senza cambiare l'aspetto delle colonne.
+const colLink = "link-draw -my-1 w-max py-1 text-sm text-foreground-muted transition-colors hover:text-foreground";
 
 export async function Footer() {
   const [siteSettings, services] = await Promise.all([
@@ -23,7 +25,7 @@ export async function Footer() {
         <a
           href={`mailto:${siteSettings.contact_email}`}
           data-cursor="link"
-          className="font-display w-max max-w-full text-[clamp(1.05rem,3.4vw,2.75rem)] leading-none font-bold tracking-[-0.035em] [overflow-wrap:anywhere]"
+          className="font-display -my-2 w-max max-w-full py-2 text-[clamp(1.05rem,3.4vw,2.75rem)] leading-none font-bold tracking-[-0.035em] [overflow-wrap:anywhere]"
         >
           <span className="link-draw">{siteSettings.contact_email}</span>
         </a>
@@ -49,8 +51,8 @@ export async function Footer() {
         </div>
 
         {services.length ? (
-          <nav aria-label="Servizi" className="flex flex-col gap-2">
-            <Link href="/servizi" className={colTitle}>
+          <nav aria-label="Servizi" className="col-span-2 flex flex-col gap-3 sm:col-span-1">
+            <Link href="/servizi" className="font-display -mt-1 mb-3 w-max py-1 text-sm font-semibold text-foreground">
               Servizi
             </Link>
             {services.map((service) => (
@@ -61,14 +63,14 @@ export async function Footer() {
           </nav>
         ) : null}
 
-        <nav aria-label="Sito" className="flex flex-col gap-2">
+        <nav aria-label="Sito" className="flex flex-col gap-3">
           <p className={colTitle}>Sito</p>
           <Link href="/progetti" className={colLink}>Progetti</Link>
           <Link href="/blog" className={colLink}>Blog</Link>
           <Link href="/#contatti" className={colLink}>Contatti</Link>
         </nav>
 
-        <nav aria-label="Profili" className="flex flex-col gap-2">
+        <nav aria-label="Profili" className="flex flex-col gap-3">
           <p className={colTitle}>Seguimi</p>
           {Object.entries(siteSettings.social_links).map(([name, url]) => (
             <a key={name} href={url} target="_blank" rel="noreferrer noopener" data-cursor="link" className={`${colLink} capitalize`}>
@@ -86,9 +88,9 @@ export async function Footer() {
             : ""}
         </p>
         <div className="flex gap-5">
-          <Link href="/privacy-policy" className="link-draw hover:text-foreground">Privacy Policy</Link>
-          <Link href="/cookie-policy" className="link-draw hover:text-foreground">Cookie Policy</Link>
-          <Link href="#top" className="link-draw hover:text-foreground">Torna su ↑</Link>
+          <Link href="/privacy-policy" className="link-draw -my-2 py-2 hover:text-foreground">Privacy Policy</Link>
+          <Link href="/cookie-policy" className="link-draw -my-2 py-2 hover:text-foreground">Cookie Policy</Link>
+          <Link href="#top" className="link-draw -my-2 py-2 hover:text-foreground">Torna su ↑</Link>
         </div>
       </div>
     </footer>
