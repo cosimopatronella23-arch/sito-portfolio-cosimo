@@ -39,7 +39,7 @@ export default function SiteError({
         <Button href="/" variant="secondary" size="lg">
           Torna alla home
         </Button>
-        <Button href="/#contatti" variant="ghost" size="lg">
+        <Button href="/contatti" variant="ghost" size="lg">
           Scrivimi
         </Button>
       </div>

@@ -7,7 +7,7 @@ import type {
 
 /** Valori usati finché i campi non vengono compilati in /admin. */
 export const HOME_DEFAULTS = {
-  hero_eyebrow: "Web designer — Roma · Grottaglie · Taranto · da remoto",
+  hero_eyebrow: "Web & Graphic Designer — Roma · Grottaglie · Taranto · da remoto",
   projects_title: "Progetti.",
   process_title: "Come lavoro.",
   process_subtitle: "Dal primo messaggio al giorno dopo il lancio",

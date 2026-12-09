@@ -32,7 +32,7 @@ export function ClosingCta({
             </Button>
           ) : null}
           <Button
-            href="/#contatti"
+            href="/contatti"
             size="lg"
             variant={contactPhone ? "secondary" : "primary"}
             arrow={!contactPhone}

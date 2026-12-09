@@ -61,7 +61,12 @@ export function ContactForm({
   text,
   contactEmail,
   contactPhone,
+  headingLevel = "h2",
+  className = "py-24 sm:py-32",
 }: {
+  /** "h1" nella pagina /contatti, dove il titolo è quello della pagina. */
+  headingLevel?: "h1" | "h2";
+  className?: string;
   theme?: SectionTheme;
   eyebrow: string;
   title: string;
@@ -83,10 +88,11 @@ export function ContactForm({
     if (state.success) trackLead("form");
   }, [state.success]);
 
+  const Heading = headingLevel;
   return (
     <section
       id="contatti"
-      className={`theme-${theme} relative overflow-hidden container-px py-24 sm:py-32`}
+      className={`theme-${theme} relative overflow-hidden container-px ${className}`}
     >
       {/* Forme decorative nell'angolo, che respirano lentamente. */}
       {/* Stanno nell'angolo in alto, lontano dal modulo. */}
@@ -96,9 +102,9 @@ export function ContactForm({
       <div className="relative grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-6">
         <div className="flex flex-col gap-8 lg:col-span-6">
           <p className="text-xs font-semibold tracking-[0.14em] uppercase">{eyebrow}</p>
-          <h2 className="font-display text-[clamp(3.5rem,9vw,8.5rem)] leading-[0.85] font-extrabold tracking-[-0.055em]">
+          <Heading className="font-display text-[clamp(3.5rem,9vw,8.5rem)] leading-[0.85] font-extrabold tracking-[-0.055em]">
             <AnimatedText text={title} />
-          </h2>
+          </Heading>
           <p className="max-w-md text-xl leading-relaxed">{text}</p>
 
           {contactPhone || contactEmail ? (

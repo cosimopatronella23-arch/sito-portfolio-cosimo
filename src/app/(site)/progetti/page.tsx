@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
     title: "Progetti di web design e grafica",
     description:
-      "Siti web, identità visive e web app progettati e sviluppati da Cosimo Patronella: casi reali per associazioni culturali, artisti e studi creativi.",
+      "Siti web, identità visive e web app progettati e sviluppati da Cosimo Patronella: casi reali per associazioni, artisti, studi e attività locali.",
     path: "/progetti",
     ogImage: featuredFirst?.cover_image,
   });

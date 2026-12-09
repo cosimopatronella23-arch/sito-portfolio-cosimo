@@ -34,14 +34,18 @@ export function WorkGrid({
   projects,
   priority = false,
   headingLevel = "h3",
+  showNew = true,
 }: {
+  /** Etichetta "Nuovo": false negli elenchi parziali (es. pagine servizio),
+   *  dove il progetto più recente dell'elenco non è il più recente del sito. */
+  showNew?: boolean;
   projects: Project[];
   priority?: boolean;
   /** "h2" quando la griglia è il contenuto principale della pagina. */
   headingLevel?: "h2" | "h3";
 }) {
   const Heading = headingLevel;
-  const newId = newestRecentProjectId(projects);
+  const newId = showNew ? newestRecentProjectId(projects) : null;
   return (
     <div className="grid grid-cols-1 gap-x-6 gap-y-12 lg:grid-cols-12 lg:gap-y-14">
       {projects.map((project, i) => {

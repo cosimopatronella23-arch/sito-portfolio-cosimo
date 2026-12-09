@@ -7,6 +7,7 @@ import { buildMetadata, projectJsonLd } from "@/lib/seo";
 import { getProjectBySlug, getPublishedProjects } from "@/lib/data/projects";
 import { getServicesForProject } from "@/lib/data/services";
 import { getSiteSettings } from "@/lib/data/settings";
+import { CASI_STUDIO } from "@/content/casiStudio";
 
 export const revalidate = 3600;
 
@@ -68,10 +69,11 @@ export default async function ProjectPage(
         project={project}
         services={services.map(({ slug, title }) => ({ slug, title }))}
         review={review}
+        caseStudy={CASI_STUDIO[project.slug]}
       />
       <ClosingCta
         title="Ti piace questo lavoro?"
-        text="Raccontami il tuo progetto: la prima consulenza è gratuita e senza impegno, e ti dico come lo farei."
+        text="Raccontami il tuo progetto: la prima consulenza è gratuita, 15 minuti senza impegno, e ti dico come lo farei."
         contactPhone={settings.contact_phone}
       />
       {next && next.slug !== slug ? <NextProject project={next} /> : null}

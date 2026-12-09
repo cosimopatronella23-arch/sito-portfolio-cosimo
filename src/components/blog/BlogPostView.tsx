@@ -117,6 +117,38 @@ export function BlogPostView({
             className="prose-editor text-base leading-relaxed text-foreground-muted sm:text-lg"
             dangerouslySetInnerHTML={{ __html: normalizeHeadings(post.content) }}
           />
+
+          {/* Bio dell'autore e invito alla consulenza, uguale per tutti gli articoli. */}
+          <aside
+            aria-label="L'autore"
+            className="flex flex-col gap-5 border-t-2 border-foreground pt-8 sm:flex-row sm:items-start sm:gap-8"
+          >
+            <div className="flex flex-1 flex-col gap-2">
+              <p className="text-xs font-semibold tracking-[0.12em] text-foreground-muted uppercase">
+                Scritto da
+              </p>
+              <p className="font-display text-2xl font-bold tracking-[-0.02em]">
+                Cosimo Patronella
+              </p>
+              <p className="text-sm font-medium">Web &amp; Graphic Designer</p>
+              <p className="leading-relaxed text-foreground-muted">
+                Progetto siti web su misura e identità visive a Roma, tra
+                Taranto e Grottaglie e da remoto. Lavoro da solo,
+                dall&apos;idea al lancio.{" "}
+                <Link href="/chi-sono" className="link-draw font-medium text-foreground">
+                  Chi sono
+                </Link>
+              </p>
+            </div>
+            <Link
+              href="/contatti"
+              data-cursor="link"
+              className="group inline-flex shrink-0 items-center justify-between gap-3 bg-foreground px-5 py-4 text-sm font-semibold tracking-[0.06em] text-background uppercase transition-colors hover:bg-accent hover:text-ink"
+            >
+              Consulenza gratuita, 15 min
+              <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </Link>
+          </aside>
         </div>
       </div>
 
@@ -143,7 +175,7 @@ export function BlogPostView({
 
       <ClosingCta
         title="Ti serve una mano?"
-        text="Se stai pensando a un sito o a un progetto grafico, scrivimi: la prima consulenza è gratuita e senza impegno."
+        text="Se stai pensando a un sito o a un progetto grafico, scrivimi: la prima consulenza è gratuita, 15 minuti senza impegno."
         contactPhone={contactPhone}
       />
     </article>

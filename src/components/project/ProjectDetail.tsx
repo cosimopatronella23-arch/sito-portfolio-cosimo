@@ -14,6 +14,8 @@ import type { ClientReview, Project } from "@/lib/types";
 import { Stars } from "@/components/reviews/ReviewQuote";
 import { SiteLink } from "./SiteLink";
 import { normalizeHeadings } from "@/lib/html";
+import type { CaseStudy, CaseStudyField } from "@/content/casiStudio";
+import { Todo } from "@/components/ui/Todo";
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -29,8 +31,11 @@ export function ProjectDetail({
   project,
   services = [],
   review,
+  caseStudy,
 }: {
   project: Project;
+  /** Scheda "Risultati" (src/content/casiStudio.ts), se c'è. */
+  caseStudy?: CaseStudy;
   /** Recensione del cliente collegata a questo progetto, se c'è. */
   review?: ClientReview;
   /** Servizi pubblicati che citano questo progetto come esempio. */
@@ -185,6 +190,8 @@ export function ProjectDetail({
           </div>
         ) : null}
 
+        {caseStudy ? <CaseStudySection data={caseStudy} /> : null}
+
         {review ? (
           // La recensione come manifesto: citazione grande, a tutta griglia,
           // con le virgolette in lavanda appese fuori dal testo.
@@ -256,6 +263,76 @@ export function ProjectDetail({
   );
 }
 
+
+function FieldText({ field }: { field: CaseStudyField }) {
+  return (
+    <>
+      {field.text ? <p>{field.text}</p> : null}
+      {field.todo ? <Todo>{field.todo}</Todo> : null}
+    </>
+  );
+}
+
+/** Obiettivo, lavoro fatto, prima/dopo e risultato, in una griglia. */
+function CaseStudySection({ data }: { data: CaseStudy }) {
+  const row =
+    "flex flex-col gap-3 border-t border-border py-8 lg:grid lg:grid-cols-12 lg:gap-x-5";
+  const label =
+    "text-xs font-medium tracking-[0.14em] text-foreground-muted uppercase lg:col-span-3 lg:col-start-4 lg:pt-1";
+  const body =
+    "flex flex-col gap-3 text-base leading-relaxed text-foreground-muted lg:col-span-5 lg:col-start-7 lg:text-lg";
+  return (
+    <section aria-labelledby="risultati" className="flex flex-col">
+      <h2
+        id="risultati"
+        className="font-display mb-6 text-3xl font-semibold tracking-[-0.03em] sm:text-4xl lg:col-start-4"
+      >
+        Risultati
+      </h2>
+      <dl className="border-b border-border">
+        <div className={row}>
+          <dt className={label}>Obiettivo</dt>
+          <dd className={body}><FieldText field={data.obiettivo} /></dd>
+        </div>
+        <div className={row}>
+          <dt className={label}>Cosa ho realizzato</dt>
+          <dd className={body}>
+            <ul className="flex flex-col gap-2">
+              {data.realizzato.map((item) => (
+                <li key={item} className="flex gap-3">
+                  <span aria-hidden="true" className="mt-[0.6em] size-1.5 shrink-0 bg-accent" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+        {data.primaDopo?.text ? (
+          <div className={row}>
+            <dt className={label}>Prima e dopo</dt>
+            <dd className={body}><FieldText field={data.primaDopo} /></dd>
+          </div>
+        ) : null}
+        <div className={row}>
+          <dt className={label}>Risultato</dt>
+          <dd className={body}>
+            {data.risultato.numero ? (
+              <p className="flex flex-wrap items-baseline gap-x-3 text-foreground">
+                <span className="font-display text-6xl leading-none font-extrabold tracking-[-0.05em] text-accent sm:text-7xl">
+                  {data.risultato.numero}
+                </span>
+                <span>{data.risultato.text}</span>
+              </p>
+            ) : (
+              <FieldText field={data.risultato} />
+            )}
+            {data.risultato.numero && data.risultato.todo ? <Todo>{data.risultato.todo}</Todo> : null}
+          </dd>
+        </div>
+      </dl>
+    </section>
+  );
+}
 
 /** Dominio leggibile del sito del cliente ("www." tolto), o il link intero. */
 function hostname(url: string) {

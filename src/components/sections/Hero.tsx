@@ -87,7 +87,7 @@ export function Hero({
           custom={4}
           className="pointer-events-auto mt-7 flex flex-col gap-4 sm:mt-10 sm:flex-row sm:items-center sm:gap-8"
         >
-          <Button href="/#contatti" size="lg" arrow className="w-full justify-between sm:w-72">
+          <Button href="/contatti" size="lg" arrow className="w-full justify-between sm:w-72">
             {content.cta_primary}
           </Button>
           <Link

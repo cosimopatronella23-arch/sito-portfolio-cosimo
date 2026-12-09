@@ -66,8 +66,10 @@ export async function Footer() {
         <nav aria-label="Sito" className="flex flex-col gap-3">
           <p className={colTitle}>Sito</p>
           <Link href="/progetti" className={colLink}>Progetti</Link>
+          <Link href="/pacchetti" className={colLink}>Pacchetti</Link>
+          <Link href="/chi-sono" className={colLink}>Chi sono</Link>
           <Link href="/blog" className={colLink}>Blog</Link>
-          <Link href="/#contatti" className={colLink}>Contatti</Link>
+          <Link href="/contatti" className={colLink}>Contatti</Link>
         </nav>
 
         <nav aria-label="Profili" className="flex flex-col gap-3">

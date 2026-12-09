@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
     title: "Blog su web design, SEO e siti web",
     description:
-      "Note pratiche su design, sviluppo frontend, performance e SEO tecnica, da progetti reali.",
+      "Articoli su siti web, SEO, comunicazione e costi, scritti per chi ha un'attività o un'associazione. Esempi da progetti reali, senza gergo.",
     path: "/blog",
     ogImage: published[0]?.cover_image,
   });

@@ -39,7 +39,7 @@ export default async function NotFound() {
             <Button href="/progetti" variant="secondary" size="lg">
               Guarda i progetti
             </Button>
-            <Button href="/#contatti" variant="ghost" size="lg">
+            <Button href="/contatti" variant="ghost" size="lg">
               Scrivimi
             </Button>
           </div>

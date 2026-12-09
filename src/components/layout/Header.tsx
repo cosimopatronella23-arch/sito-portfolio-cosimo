@@ -10,8 +10,10 @@ import type { NavLink } from "@/lib/types";
 const DEFAULT_NAV_LINKS: NavLink[] = [
   { label: "Progetti", href: "/progetti" },
   { label: "Servizi", href: "/servizi" },
+  { label: "Pacchetti", href: "/pacchetti" },
+  { label: "Chi sono", href: "/chi-sono" },
   { label: "Blog", href: "/blog" },
-  { label: "Contatti", href: "/#contatti" },
+  { label: "Contatti", href: "/contatti" },
 ];
 
 // Attivo anche nelle sottopagine: "Servizi" resta evidenziato su
@@ -64,7 +66,7 @@ export function Header({ navLinks }: { navLinks?: NavLink[] }) {
           Cosimo Patronella
         </Link>
 
-        <nav className="hidden flex-1 items-center justify-center gap-8 md:flex">
+        <nav className="hidden flex-1 items-center justify-center gap-4 md:flex lg:gap-7">
           {links.map((link) => (
             <Link
               key={link.href}
@@ -72,7 +74,7 @@ export function Header({ navLinks }: { navLinks?: NavLink[] }) {
               data-cursor="link"
               aria-current={isActive(pathname, link.href) ? "page" : undefined}
               className={clsx(
-                "relative text-xs font-medium tracking-[0.08em] text-foreground-muted uppercase transition-colors after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:text-foreground hover:after:scale-x-100",
+                "relative text-xs font-medium whitespace-nowrap tracking-[0.08em] text-foreground-muted uppercase transition-colors after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:text-foreground hover:after:scale-x-100",
                 isActive(pathname, link.href) && "text-foreground",
               )}
             >
@@ -82,9 +84,9 @@ export function Header({ navLinks }: { navLinks?: NavLink[] }) {
         </nav>
 
         <Link
-            href="/#contatti"
+            href="/contatti"
             data-cursor="link"
-            className="group relative hidden h-[42px] shrink-0 items-center gap-2 overflow-hidden bg-foreground px-4 text-background md:inline-flex text-xs font-semibold tracking-[0.1em] uppercase transition-colors duration-300 hover:text-ink"
+            className="group relative hidden h-[42px] shrink-0 items-center gap-2 overflow-hidden bg-foreground px-4 text-background lg:inline-flex text-xs font-semibold tracking-[0.1em] uppercase transition-colors duration-300 hover:text-ink"
           >
             <span aria-hidden="true" className="absolute inset-0 origin-left scale-x-0 bg-accent transition-transform duration-300 ease-out group-hover:scale-x-100" />
             <span className="relative">Scrivimi</span>

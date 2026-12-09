@@ -5,6 +5,7 @@ import { ClosingCta } from "@/components/sections/ClosingCta";
 import { normalizeHeadings } from "@/lib/html";
 import { serviceJsonLd } from "@/lib/seo";
 import type { Project, ServicePage } from "@/lib/types";
+import { SERVIZI_EXTRA } from "@/content/servizi";
 
 /**
  * Pagina di un servizio. Usata sia dalla pagina pubblica sia
@@ -14,7 +15,7 @@ import type { Project, ServicePage } from "@/lib/types";
  * esempi reali e chiusura con il contatto.
  */
 export function ServicePageView({
-  service,
+  service: original,
   projects,
   contactPhone,
 }: {
@@ -22,6 +23,18 @@ export function ServicePageView({
   projects: Project[];
   contactPhone?: string;
 }) {
+  // Scheda specifica del servizio (src/content/servizi.ts): sostituisce i
+  // blocchi generici e le FAQ ripetute tra le pagine.
+  const extra = SERVIZI_EXTRA[original.slug];
+  const service: ServicePage = extra
+    ? {
+        ...original,
+        content_blocks: original.content_blocks.filter(
+          (b) => !extra.sostituisce.includes(b.heading.trim()),
+        ),
+        faqs: extra.faqs ?? original.faqs,
+      }
+    : original;
   const areas = service.area_served
     .split(",")
     .map((a) => a.trim())
@@ -82,6 +95,68 @@ export function ServicePageView({
         ) : null}
       </header>
 
+      {extra ? (
+        <section
+          aria-labelledby="in-breve"
+          className="theme-paper container-px py-20 sm:py-28"
+        >
+          <h2
+            id="in-breve"
+            className="font-display mb-12 text-[clamp(2.25rem,5vw,4rem)] leading-[0.95] font-bold tracking-[-0.04em] sm:mb-16"
+          >
+            In breve.
+          </h2>
+          <dl className="grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-3">
+            <div className="flex flex-col gap-3 border-t-2 border-foreground pt-5">
+              <dt className="text-xs font-semibold tracking-[0.12em] uppercase">A chi serve</dt>
+              <dd className="leading-relaxed text-foreground-muted">{extra.perChi}</dd>
+            </div>
+            <div className="flex flex-col gap-3 border-t-2 border-foreground pt-5">
+              <dt className="text-xs font-semibold tracking-[0.12em] uppercase">Cosa include</dt>
+              <dd>
+                <ul className="flex flex-col gap-2 leading-snug text-foreground-muted">
+                  {extra.include.map((item) => (
+                    <li key={item} className="flex gap-2">
+                      <span aria-hidden="true" className="mt-[0.55em] size-1.5 shrink-0 bg-foreground" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+            <div className="flex flex-col gap-3 border-t-2 border-foreground pt-5">
+              <dt className="text-xs font-semibold tracking-[0.12em] uppercase">Cosa ottieni</dt>
+              <dd className="leading-relaxed text-foreground-muted">{extra.ottieni}</dd>
+            </div>
+          </dl>
+        </section>
+      ) : null}
+
+      {extra?.processo?.length ? (
+        <section
+          aria-labelledby="come-lavoro"
+          className="theme-ink container-px py-20 sm:py-28"
+        >
+          <h2
+            id="come-lavoro"
+            className="font-display mb-12 text-[clamp(2.25rem,5vw,4rem)] leading-[0.95] font-bold tracking-[-0.04em] sm:mb-16"
+          >
+            Come lavoro.
+          </h2>
+          <ol className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(200px,1fr))]">
+            {extra.processo.map((step, i) => (
+              <li key={step.titolo} className="flex flex-col gap-3 border-t border-border-strong pt-5">
+                <span className="font-display text-sm font-semibold text-foreground-muted tabular-nums">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="font-display text-xl font-bold tracking-[-0.02em]">{step.titolo}</h3>
+                <p className="leading-relaxed text-foreground-muted">{step.testo}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ) : null}
+
       {service.content_blocks.length ? (
         <div className="theme-paper container-px py-20 sm:py-28">
           {service.content_blocks.map((block, i) => (
@@ -90,9 +165,11 @@ export function ServicePageView({
               className="grid grid-cols-1 gap-4 border-t border-border-strong py-10 first:border-t-0 first:pt-0 last:pb-0 sm:py-14 lg:grid-cols-12 lg:gap-6"
             >
               <div className="flex flex-col gap-3 lg:col-span-4">
-                <span className="font-display text-sm font-semibold text-foreground-muted tabular-nums">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
+                {extra?.processo?.length ? null : (
+                  <span className="font-display text-sm font-semibold text-foreground-muted tabular-nums">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                )}
                 <h2 className="font-display text-2xl leading-tight font-bold tracking-[-0.02em] text-balance sm:text-3xl">
                   {block.heading}
                 </h2>
@@ -140,13 +217,13 @@ export function ServicePageView({
           <h2 className="font-display mb-12 text-[clamp(2.25rem,5vw,4rem)] leading-[0.95] font-bold tracking-[-0.04em] sm:mb-16">
             Alcuni lavori.
           </h2>
-          <WorkGrid projects={projects} />
+          <WorkGrid projects={projects} showNew={false} />
         </section>
       ) : null}
 
       <ClosingCta
         title="Parliamo del tuo progetto."
-        text="La prima consulenza è gratuita e senza impegno: mi racconti cosa ti serve e ti dico come lo farei."
+        text="La prima consulenza è gratuita: 15 minuti, senza impegno, per raccontarmi cosa ti serve. Ti dico come lo farei."
         contactPhone={contactPhone}
       />
     </article>
