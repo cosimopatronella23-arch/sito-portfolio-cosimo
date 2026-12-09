@@ -79,7 +79,7 @@ export function BlogPostView({
               className={`font-display font-bold tracking-[-0.04em] text-balance ${
                 post.title.length > 60
                   ? "text-[clamp(2.25rem,4.2vw,3.75rem)] leading-[1.02]"
-                  : "text-[clamp(2.5rem,6vw,5rem)] leading-[0.95]"
+                  : "text-[clamp(2.5rem,6vw,5rem)] leading-[0.95] max-[380px]:text-[2rem]"
               }`}
             >
               <AnimatedText text={post.title} />

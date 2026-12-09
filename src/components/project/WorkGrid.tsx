@@ -49,7 +49,12 @@ export function WorkGrid({
   return (
     <div className="grid grid-cols-1 gap-x-6 gap-y-12 lg:grid-cols-12 lg:gap-y-14">
       {projects.map((project, i) => {
-        const p = PATTERN[i % PATTERN.length];
+        // Ultimo progetto rimasto solo in riga (totale dispari): a tutta
+        // larghezza, altrimenti resta un vuoto a destra.
+        const lonely = projects.length > 1 && projects.length % 2 === 1 && i === projects.length - 1;
+        const p = lonely
+          ? { span: "lg:col-span-12", h: "aspect-[4/3] lg:aspect-auto lg:h-[min(44vw,640px)]" }
+          : PATTERN[i % PATTERN.length];
         return (
           <article key={project.id} className={clsx("min-w-0", p.span)}>
             <Link
@@ -63,7 +68,7 @@ export function WorkGrid({
                   alt={project.title}
                   index={i}
                   priority={priority && i < 2}
-                  sizes="(min-width: 1024px) 66vw, 100vw"
+                  sizes={lonely ? "100vw" : "(min-width: 1024px) 66vw, 100vw"}
                   className="h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                 />
                 {project.id === newId ? (

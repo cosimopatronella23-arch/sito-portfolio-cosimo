@@ -48,7 +48,7 @@ export function Header({ navLinks }: { navLinks?: NavLink[] }) {
       <div
         className={clsx(
           "theme-ink pointer-events-auto mx-auto max-w-[880px] border border-border-strong shadow-[0_12px_40px_-16px_rgb(0_0_0/0.5)] backdrop-blur-xl transition-colors duration-300",
-          open ? "bg-background!" : "bg-background/60!",
+          open ? "bg-background!" : "bg-background/85!",
         )}
       >
       <div className="flex h-[54px] items-center justify-between gap-6 pr-1.5 pl-5">
@@ -76,6 +76,9 @@ export function Header({ navLinks }: { navLinks?: NavLink[] }) {
               className={clsx(
                 "relative text-xs font-medium whitespace-nowrap tracking-[0.08em] text-foreground-muted uppercase transition-colors after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:text-foreground hover:after:scale-x-100",
                 isActive(pathname, link.href) && "text-foreground",
+                // Da computer "Contatti" è già il pulsante Scrivimi: senza
+                // doppione le voci stanno nella barra senza sbordare.
+                link.href === "/contatti" && "lg:hidden",
               )}
             >
               {link.label}

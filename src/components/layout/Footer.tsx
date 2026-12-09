@@ -4,7 +4,16 @@ import { getPublishedServices } from "@/lib/data/services";
 import { formatPhone, phoneHref, whatsappHref } from "@/lib/phone";
 
 // Nomi mostrati per i link non social (il resto usa il nome della chiave).
-const SOCIAL_LABELS: Record<string, string> = { google: "Recensioni Google" };
+const SOCIAL_LABELS: Record<string, string> = {
+  google: "Recensioni Google",
+  linkedin: "LinkedIn",
+  instagram: "Instagram",
+  facebook: "Facebook",
+  behance: "Behance",
+  dribbble: "Dribbble",
+  youtube: "YouTube",
+  tiktok: "TikTok",
+};
 
 const colTitle = "font-display mb-4 text-sm font-semibold text-foreground";
 // -my-1 py-1: area di tocco di almeno 28 px su telefono (WCAG 2.5.8)
@@ -75,7 +84,7 @@ export async function Footer() {
         <nav aria-label="Profili" className="flex flex-col gap-3">
           <p className={colTitle}>Seguimi</p>
           {Object.entries(siteSettings.social_links).map(([name, url]) => (
-            <a key={name} href={url} target="_blank" rel="noreferrer noopener" data-cursor="link" className={`${colLink} capitalize`}>
+            <a key={name} href={url} target="_blank" rel="noreferrer noopener" data-cursor="link" className={colLink}>
               {SOCIAL_LABELS[name] ?? name}
             </a>
           ))}
