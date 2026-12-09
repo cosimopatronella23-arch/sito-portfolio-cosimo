@@ -163,7 +163,7 @@ export function personJsonLd(settings: SiteSettings) {
     "@type": "Person",
     "@id": PERSON_ID,
     name: "Cosimo Patronella",
-    jobTitle: "Web Designer",
+    jobTitle: "Web & Graphic Designer",
     url: SITE_URL,
     email: settings.contact_email,
     telephone: settings.contact_phone

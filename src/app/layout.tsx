@@ -5,7 +5,7 @@ import { SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Cosimo Patronella — Graphic & Web Designer",
+  title: "Cosimo Patronella — Web & Graphic Designer",
   description:
     "Graphic designer e web designer: identità visive, siti web e comunicazione su misura.",
   // "?v=2" forza i browser a trattarla come una risorsa diversa da quella
