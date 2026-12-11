@@ -78,8 +78,8 @@ export default async function ChiSonoPage() {
           <div className="flex flex-col gap-6 lg:col-span-9">
             <p className="text-xl leading-relaxed sm:text-2xl">
               Sono Cosimo Patronella, progetto identità visive e siti web.
-              Lavoro a Roma e tra Taranto e Grottaglie, e da remoto in tutta
-              Italia.
+              Lavoro a Roma e in Puglia, tra Taranto e Grottaglie, e da remoto
+              in tutta Italia.
             </p>
             <p className="max-w-2xl text-lg leading-relaxed text-foreground-muted">
               Chi mi scrive parla direttamente con chi progetta, sviluppa e

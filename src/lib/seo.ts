@@ -54,6 +54,8 @@ export function buildMetadata(input: {
 // altro JSON-LD del sito: aiuta Google a capire che è sempre la stessa
 // entità dietro sito, progetti e articoli.
 const PERSON_ID = `${SITE_URL}/#person`;
+const BUSINESS_ID = `${SITE_URL}/#attivita`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
 
 // Percorso Home > Sezione > Pagina, come già sulle pagine servizio.
 function breadcrumb(
@@ -137,7 +139,14 @@ function blogPosting(post: BlogPost) {
     image: post.seo_og_image ?? undefined,
     datePublished: post.published_at,
     dateModified: post.updated_at,
-    mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
+    inLanguage: "it-IT",
+    "@id": `${SITE_URL}/blog/${post.slug}#articolo`,
+    publisher: { "@id": PERSON_ID },
+    isPartOf: { "@id": WEBSITE_ID },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/blog/${post.slug}`,
+    },
   };
 }
 
@@ -150,7 +159,9 @@ export function websiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": WEBSITE_ID,
     name: "Cosimo Patronella",
+    inLanguage: "it-IT",
     alternateName: "cosimopatronella.it",
     url: `${SITE_URL}/`,
     publisher: { "@id": PERSON_ID },
@@ -170,6 +181,7 @@ export function personJsonLd(settings: SiteSettings) {
       ? formatPhone(settings.contact_phone)
       : undefined,
     vatID: settings.home_content.vat_number || undefined,
+    worksFor: { "@id": BUSINESS_ID },
     sameAs: Object.values(settings.social_links),
   };
 }
@@ -184,7 +196,7 @@ export function professionalServiceJsonLd(settings: SiteSettings) {
   return {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    "@id": `${SITE_URL}/#attivita`,
+    "@id": BUSINESS_ID,
     name: "Cosimo Patronella",
     url: SITE_URL,
     email: settings.contact_email,
@@ -258,4 +270,38 @@ export function serviceJsonLd(service: ServicePage) {
   }
 
   return { "@context": "https://schema.org", "@graph": graph };
+}
+
+/**
+ * Pagine elenco (/blog, /progetti): dicono a Google che la pagina è una
+ * raccolta e quali pagine contiene, nell'ordine in cui compaiono.
+ */
+export function collectionJsonLd(input: {
+  name: string;
+  description: string;
+  path: string;
+  items: { name: string; path: string }[];
+}) {
+  const url = `${SITE_URL}${input.path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": url,
+    url,
+    name: input.name,
+    description: input.description,
+    inLanguage: "it-IT",
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": PERSON_ID },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: input.items.length,
+      itemListElement: input.items.map((item, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: item.name,
+        url: `${SITE_URL}${item.path}`,
+      })),
+    },
+  };
 }

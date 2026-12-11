@@ -100,7 +100,7 @@ export default async function ContattiPage() {
           </div>
           <div className="flex flex-col gap-2 border-t border-border-strong pt-4">
             <dt className="text-xs font-semibold tracking-[0.12em] text-foreground-muted uppercase">Dove</dt>
-            <dd className="leading-relaxed">Roma, Grottaglie e Taranto. Da remoto in tutta Italia.</dd>
+            <dd className="leading-relaxed">Roma e Puglia, tra Grottaglie e Taranto. Da remoto in tutta Italia.</dd>
           </div>
         </dl>
       </section>

@@ -84,7 +84,7 @@ export const SERVIZI_EXTRA: Record<string, ServiceExtra> = {
       {
         question: "Lavori solo a Roma e in provincia di Taranto?",
         answer:
-          "Vivo a Roma e lavoro spesso anche tra Grottaglie e Taranto, dove posso incontrarti di persona. Per tutto il resto d'Italia si lavora benissimo da remoto, con videochiamate e materiali condivisi.",
+          "Vivo a Roma e lavoro spesso anche in Puglia, tra Grottaglie e Taranto, dove posso incontrarti di persona. Per tutto il resto d'Italia si lavora benissimo da remoto, con videochiamate e materiali condivisi.",
       },
     ],
     sostituisce: ["Cosa include", "Come lavoro", "Per chi è"],
