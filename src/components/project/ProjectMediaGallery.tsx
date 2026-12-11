@@ -114,7 +114,7 @@ function FullGalleryMedia({
 }) {
   if (isVideoUrl(src)) {
     return (
-      <LazyVideo src={src} className="h-auto w-full" />
+      <LazyVideo src={src} reserve className="h-auto w-full" />
     );
   }
 

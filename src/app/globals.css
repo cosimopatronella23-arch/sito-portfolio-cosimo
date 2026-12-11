@@ -397,6 +397,28 @@ a:focus-visible > .link-draw {
   }
 }
 
+/* Parole del titolo della homepage: salgono dalla maschera (Hero.tsx). */
+.hero-word {
+  animation: hero-word 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes hero-word {
+  from {
+    transform: translateY(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-word {
+    animation: none;
+  }
+}
+
+/* Niente parole orfane a fine paragrafo. */
+p,
+li,
+blockquote {
+  text-wrap: pretty;
+}
+
 @keyframes cookie-in {
   from {
     opacity: 0;
@@ -484,13 +506,18 @@ html:has(.site-dialog[open]) {
     height: 230svh;
     --card-w: 34vw;
   }
+  /* Velatura più bassa e copertine più chiare: il muro arriva fin quasi al
+     titolo invece di lasciare mezzo schermo nero. */
   .hero-wall-veil {
     background: linear-gradient(
       0deg,
-      var(--background) 36%,
-      color-mix(in srgb, var(--background) 60%, transparent) 54%,
-      transparent 74%
+      var(--background) 30%,
+      color-mix(in srgb, var(--background) 72%, transparent) 44%,
+      transparent 64%
     );
+  }
+  .hero-wall .hero-wall-card {
+    filter: brightness(0.8) saturate(0.95);
   }
   .hero-accent {
     display: block;

@@ -56,7 +56,10 @@ export default async function SiteLayout({
       </a>
       <SmoothScrollProvider />
       <CustomCursor />
-      <Header navLinks={settings.home_content.nav_links} />
+      <Header
+        navLinks={settings.home_content.nav_links}
+        whatsapp={settings.contact_phone ? whatsappHref(settings.contact_phone) : undefined}
+      />
       <main id="contenuto" tabIndex={-1} className="flex-1 focus:outline-none">
         <PageTransition>{children}</PageTransition>
       </main>

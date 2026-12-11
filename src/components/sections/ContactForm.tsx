@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef } from "react";
+import { useActionState, useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { sendContactMessage } from "@/lib/actions/contact";
@@ -46,6 +46,23 @@ const FIELDS: Array<{
   },
 ];
 
+/** Messaggio d'errore del campo, o null se va bene. */
+function fieldError(el: HTMLInputElement | HTMLTextAreaElement): string | null {
+  const value = el.value.trim();
+  if (el.name === "name") return value ? null : "Scrivi il tuo nome.";
+  if (el.name === "email") {
+    if (!value) return "Scrivi la tua email: mi serve per risponderti.";
+    return el.validity.typeMismatch || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
+      ? "Questa email non sembra completa, per esempio nome@dominio.it."
+      : null;
+  }
+  if (el.name === "message") {
+    if (!value) return "Raccontami in due righe cosa ti serve.";
+    return value.length < 10 ? "Scrivi almeno 10 caratteri." : null;
+  }
+  return null;
+}
+
 const fieldClasses =
   "w-full border-0 border-b-2 border-border-strong bg-transparent px-0 py-3 text-lg text-foreground placeholder:text-foreground-muted transition-colors focus-visible:border-foreground focus-visible:outline-none";
 
@@ -63,7 +80,10 @@ export function ContactForm({
   contactPhone,
   headingLevel = "h2",
   className = "py-24 sm:py-32",
+  defaultMessage,
 }: {
+  /** Testo già scritto nel messaggio (es. pacchetto scelto in /pacchetti). */
+  defaultMessage?: string;
   /** "h1" nella pagina /contatti, dove il titolo è quello della pagina. */
   headingLevel?: "h1" | "h2";
   className?: string;
@@ -87,6 +107,40 @@ export function ContactForm({
   useEffect(() => {
     if (state.success) trackLead("form");
   }, [state.success]);
+
+  // Errori per campo, scritti sotto al campo (non solo il fumetto del
+  // browser): si controllano all'invio e spariscono mentre si corregge.
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
+  function onSubmit(e: FormEvent<HTMLFormElement>) {
+    const next: Record<string, string> = {};
+    let first: HTMLElement | null = null;
+    for (const field of FIELDS) {
+      const el = e.currentTarget.elements.namedItem(field.name) as HTMLInputElement | null;
+      const msg = el ? fieldError(el) : null;
+      if (el && msg) {
+        next[field.name] = msg;
+        first ??= el;
+      }
+    }
+    setErrors(next);
+    if (first) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+
+  function onFieldInput(e: FormEvent<HTMLInputElement | HTMLTextAreaElement>) {
+    const el = e.currentTarget;
+    if (!errors[el.name]) return;
+    const msg = fieldError(el);
+    setErrors((prev) => {
+      const next = { ...prev };
+      if (msg) next[el.name] = msg;
+      else delete next[el.name];
+      return next;
+    });
+  }
 
   const Heading = headingLevel;
   return (
@@ -143,7 +197,8 @@ export function ContactForm({
               <p className="text-lg">Ti rispondo il prima possibile, di solito in giornata.</p>
             </div>
           ) : (
-            <form action={formAction} className="flex flex-col gap-7">
+            <form action={formAction} onSubmit={onSubmit} noValidate className="flex flex-col gap-7">
+              <p className="-mb-2 text-sm text-foreground-muted">Tutti i campi sono obbligatori.</p>
               <input
                 type="text"
                 name="website"
@@ -154,36 +209,54 @@ export function ContactForm({
                 style={{ pointerEvents: "none" }}
               />
               <input ref={startedRef} type="hidden" name="started_at" defaultValue="" />
-              {FIELDS.map((field) => (
-                <div key={field.name} className="flex flex-col gap-1">
-                  <label htmlFor={field.name} className="text-xs font-semibold tracking-[0.12em] uppercase">
-                    {field.label}
-                  </label>
-                  {field.isTextarea ? (
-                    <textarea
-                      id={field.name}
-                      name={field.name}
-                      rows={3}
-                      required
-                      minLength={10}
-                      maxLength={field.maxLength}
-                      className={`${fieldClasses} resize-y`}
-                      placeholder={field.placeholder}
-                    />
-                  ) : (
-                    <input
-                      id={field.name}
-                      name={field.name}
-                      type={field.type}
-                      autoComplete={field.autoComplete}
-                      required
-                      maxLength={field.maxLength}
-                      className={fieldClasses}
-                      placeholder={field.placeholder}
-                    />
-                  )}
-                </div>
-              ))}
+              {FIELDS.map((field) => {
+                const error = errors[field.name];
+                const a11y = {
+                  "aria-invalid": error ? true : undefined,
+                  "aria-describedby": error ? `${field.name}-error` : undefined,
+                };
+                return (
+                  <div key={field.name} className="flex flex-col gap-1">
+                    <label htmlFor={field.name} className="text-xs font-semibold tracking-[0.12em] uppercase">
+                      {field.label}
+                    </label>
+                    {field.isTextarea ? (
+                      <textarea
+                        id={field.name}
+                        name={field.name}
+                        rows={3}
+                        required
+                        minLength={10}
+                        maxLength={field.maxLength}
+                        defaultValue={defaultMessage}
+                        onInput={onFieldInput}
+                        className={`${fieldClasses} resize-y ${error ? "border-foreground" : ""}`}
+                        placeholder={field.placeholder}
+                        {...a11y}
+                      />
+                    ) : (
+                      <input
+                        id={field.name}
+                        name={field.name}
+                        type={field.type}
+                        autoComplete={field.autoComplete}
+                        required
+                        maxLength={field.maxLength}
+                        onInput={onFieldInput}
+                        className={`${fieldClasses} ${error ? "border-foreground" : ""}`}
+                        placeholder={field.placeholder}
+                        {...a11y}
+                      />
+                    )}
+                    {error ? (
+                      <p id={`${field.name}-error`} className="mt-1 flex items-start gap-2 text-sm font-medium">
+                        <span aria-hidden="true" className="mt-[0.45em] size-1.5 shrink-0 bg-current" />
+                        {error}
+                      </p>
+                    ) : null}
+                  </div>
+                );
+              })}
 
               <p role="alert" className="border-l-2 border-foreground pl-3 text-sm font-medium empty:hidden">
                 {state.error}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AnimatedText } from "@/components/ui/AnimatedText";
 import { ClosingCta } from "@/components/sections/ClosingCta";
+import { Button } from "@/components/ui/Button";
 import { buildMetadata } from "@/lib/seo";
 import { getSiteSettings } from "@/lib/data/settings";
 
@@ -17,6 +18,8 @@ export function generateMetadata(): Metadata {
 type Voce = { text: string };
 
 interface Pacchetto {
+  /** Va nell'indirizzo di /contatti, che scrive il pacchetto nel messaggio. */
+  slug: string;
   nome: string;
   perChi: string;
   include: Voce[];
@@ -26,6 +29,7 @@ interface Pacchetto {
 
 const PACCHETTI: Pacchetto[] = [
   {
+    slug: "vetrina",
     nome: "Sito vetrina",
     perChi:
       "Per professionisti e piccole attività che devono presentarsi bene e farsi contattare.",
@@ -46,6 +50,7 @@ const PACCHETTI: Pacchetto[] = [
     ],
   },
   {
+    slug: "completo",
     nome: "Sito completo",
     perChi:
       "Per attività e associazioni con più contenuti, che pubblicano spesso e vogliono farsi trovare su Google.",
@@ -66,6 +71,7 @@ const PACCHETTI: Pacchetto[] = [
     evidenza: true,
   },
   {
+    slug: "su-misura",
     nome: "Sito con funzioni su misura",
     perChi:
       "Per chi deve vendere online o ha bisogno di uno strumento che lavori al posto suo.",
@@ -151,7 +157,9 @@ export default async function PacchettiPage() {
         </p>
       </header>
 
-      <section aria-label="Pacchetti" className="theme-paper container-px py-20 sm:py-28">
+      {/* data-hide-whatsapp: su telefono il pulsante WhatsApp coprirebbe le
+          liste; qui ogni pacchetto ha già il suo pulsante. */}
+      <section aria-label="Pacchetti" data-hide-whatsapp className="theme-paper container-px py-20 sm:py-28">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           {PACCHETTI.map((p) => (
             <article
@@ -174,6 +182,17 @@ export default async function PacchettiPage() {
                 <h3 className="text-xs font-semibold tracking-[0.12em] uppercase">Non incluso</h3>
                 <Voci voci={p.esclude} segno="–" />
               </div>
+              {/* Ogni pacchetto ha la sua azione: i contatti si aprono con
+                  il pacchetto già scritto nel messaggio. */}
+              <Button
+                href={`/contatti?pacchetto=${p.slug}`}
+                variant={p.evidenza ? "primary" : "secondary"}
+                arrow
+                aria-label={`Parliamone: ${p.nome}`}
+                className="mt-auto w-full justify-between"
+              >
+                Parliamone
+              </Button>
             </article>
           ))}
         </div>

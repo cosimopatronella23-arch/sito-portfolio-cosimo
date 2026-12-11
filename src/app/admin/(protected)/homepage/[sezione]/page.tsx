@@ -77,16 +77,9 @@ export default async function HomeSectionEditor(
               <option value="veloce">Veloce</option>
             </select>
           </Field>
-          <details className="border-t border-border pt-4">
-            <summary className="min-h-11 cursor-pointer text-sm font-semibold">
-              Solo per Google (non si vede sulla pagina)
-            </summary>
-            <div className="mt-3 flex flex-col gap-4">
-              <Field label="Descrizione">
-                <textarea name="hero_subtitle" defaultValue={c.hero_subtitle} rows={3} className={inputClass} />
-              </Field>
-            </div>
-          </details>
+          <Field label="Sottotitolo (sotto il titolo, un a capo va a capo anche sul sito)">
+            <textarea name="hero_subtitle" defaultValue={c.hero_subtitle} rows={3} className={inputClass} />
+          </Field>
         </>
       );
       break;

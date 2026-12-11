@@ -2,7 +2,6 @@
 
 import { Fragment } from "react";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
-import { AnimatedText } from "@/components/ui/AnimatedText";
 import { Button } from "@/components/ui/Button";
 import Link from "next/link";
 import type { HomeContent, SectionTheme } from "@/lib/types";
@@ -18,6 +17,24 @@ const fadeUp: Variants = {
     transition: { duration: 0.7, delay: 0.2 + i * 0.08, ease: EASE_OUT },
   }),
 };
+
+/**
+ * Parole del titolo che salgono da una maschera, come AnimatedText ma in
+ * CSS: il titolo è il primo testo che Google misura (LCP) e deve vedersi
+ * anche prima che carichino gli script.
+ */
+function HeroWords({ text, delay }: { text: string; delay: number }) {
+  return text.split(" ").map((word, i) => (
+    <Fragment key={i}>
+      {i > 0 ? " " : null}
+      <span className="-mb-[0.3em] inline-block overflow-hidden pb-[0.3em]">
+        <span className="hero-word inline-block" style={{ animationDelay: `${delay + i * 0.06}s` }}>
+          {word}
+        </span>
+      </span>
+    </Fragment>
+  ));
+}
 
 /**
  * Apertura della homepage, "piano inclinato": il muro dei lavori in
@@ -52,10 +69,6 @@ export function Hero({
       {/* Muro dei lavori sullo sfondo (HeroWall). */}
       {stage}
 
-      {/* Il sottotitolo non si vede ma resta per Google e per gli screen
-          reader: dice cosa fai e dove. */}
-      <p className="sr-only">{content.hero_subtitle}</p>
-
       <div className="container-px pointer-events-none relative z-10 flex h-full flex-col justify-end pb-7 sm:pb-12">
         {/* Animazione in CSS e non con framer-motion: parte appena la
             pagina si disegna, senza aspettare gli script. È il primo testo
@@ -70,13 +83,20 @@ export function Hero({
           {titleLines.map((line, i) => (
             <Fragment key={i}>
               {i > 0 ? " " : null}
-              <AnimatedText text={line} delay={0.15 + i * 0.12} />
+              <HeroWords text={line} delay={0.15 + i * 0.12} />
             </Fragment>
           ))}{" "}
           <span className="hero-accent text-accent">
-            <AnimatedText text={content.hero_title_accent} delay={0.15 + titleLines.length * 0.12} />
+            <HeroWords text={content.hero_title_accent} delay={0.15 + titleLines.length * 0.12} />
           </span>
         </h1>
+        {/* Sottotitolo visibile: dice cosa fai, sotto al titolo. Gli "a capo"
+            scritti in /admin restano a capo. */}
+        {content.hero_subtitle.trim() ? (
+          <p className="mt-5 max-w-[34rem] text-[15px] leading-snug whitespace-pre-line text-foreground/80 motion-safe:animate-[hero-in_0.7s_cubic-bezier(0.22,1,0.36,1)_0.5s_both] sm:mt-7 sm:text-lg">
+            {content.hero_subtitle.trim()}
+          </p>
+        ) : null}
         <motion.div
           variants={fadeUp}
           initial={reduce ? false : "hidden"}

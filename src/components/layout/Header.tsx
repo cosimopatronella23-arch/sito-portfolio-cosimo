@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import clsx from "clsx";
 import type { NavLink } from "@/lib/types";
+import { WhatsAppIcon } from "@/components/contact/WhatsAppIcon";
 
 const DEFAULT_NAV_LINKS: NavLink[] = [
   { label: "Progetti", href: "/progetti" },
@@ -23,7 +24,14 @@ function isActive(pathname: string, href: string) {
   return pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
 }
 
-export function Header({ navLinks }: { navLinks?: NavLink[] }) {
+export function Header({
+  navLinks,
+  whatsapp,
+}: {
+  navLinks?: NavLink[];
+  /** Link WhatsApp: pulsante in fondo al menu da telefono. */
+  whatsapp?: string;
+}) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
@@ -75,7 +83,8 @@ export function Header({ navLinks }: { navLinks?: NavLink[] }) {
               aria-current={isActive(pathname, link.href) ? "page" : undefined}
               className={clsx(
                 "relative text-xs font-medium whitespace-nowrap tracking-[0.08em] text-foreground-muted uppercase transition-colors after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:text-foreground hover:after:scale-x-100",
-                isActive(pathname, link.href) && "text-foreground",
+                // Pagina attiva: testo pieno e sottolineatura d'accento fissa.
+                isActive(pathname, link.href) && "text-foreground after:scale-x-100",
                 // Da computer "Contatti" è già il pulsante Scrivimi: senza
                 // doppione le voci stanno nella barra senza sbordare.
                 link.href === "/contatti" && "lg:hidden",
@@ -135,12 +144,34 @@ export function Header({ navLinks }: { navLinks?: NavLink[] }) {
                   key={link.href}
                   href={link.href}
                   aria-current={isActive(pathname, link.href) ? "page" : undefined}
-                  className="font-display border-b border-border px-1 py-4 text-2xl font-semibold tracking-[-0.02em] text-foreground transition-colors last:border-b-0 hover:text-accent"
+                  className={clsx(
+                    "font-display flex items-center gap-3 border-b border-border px-1 py-4 text-2xl font-semibold tracking-[-0.02em] transition-colors hover:text-accent",
+                    isActive(pathname, link.href) ? "text-accent" : "text-foreground",
+                  )}
                   onClick={() => setOpen(false)}
                 >
+                  {/* Pagina attiva: quadratino d'accento prima del nome. */}
+                  {isActive(pathname, link.href) ? (
+                    <span aria-hidden="true" className="size-2 shrink-0 bg-accent" />
+                  ) : null}
                   {link.label}
                 </Link>
               ))}
+              {whatsapp ? (
+                <a
+                  href={whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setOpen(false)}
+                  className="mt-3 mb-2 flex min-h-12 items-center justify-between gap-3 bg-foreground px-5 text-sm font-semibold tracking-[0.08em] text-background uppercase"
+                >
+                  <span className="flex items-center gap-3">
+                    <WhatsAppIcon className="size-5 text-[#25D366]" />
+                    Scrivimi su WhatsApp
+                  </span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              ) : null}
             </div>
           </motion.nav>
         ) : null}

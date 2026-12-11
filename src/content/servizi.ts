@@ -37,17 +37,13 @@ export const SERVIZI_EXTRA: Record<string, ServiceExtra> = {
     ],
     ottieni:
       "Un sito su misura, veloce, leggibile su ogni schermo e già ottimizzato per Google, che puoi aggiornare da solo. Ti mostro come gestirlo e resto disponibile anche dopo la consegna.",
+    // Stesse quattro fasi (e stessi nomi) di "Come lavoro" in homepage.
     processo: [
       { titolo: "Consulenza", testo: CONSULENZA },
       {
-        titolo: "Struttura",
+        titolo: "Progetto",
         testo:
-          "Definisco le pagine e i percorsi partendo da chi visiterà il sito e da cosa deve trovare.",
-      },
-      {
-        titolo: "Design",
-        testo:
-          "Disegno l'interfaccia prima per il telefono, poi per tablet e computer.",
+          "Definisco pagine e percorsi partendo da chi visiterà il sito, poi disegno l'interfaccia prima per il telefono, poi per tablet e computer.",
       },
       {
         titolo: "Sviluppo",
@@ -55,16 +51,16 @@ export const SERVIZI_EXTRA: Record<string, ServiceExtra> = {
           "Su WordPress o con codice su misura, in base al progetto: veloce, accessibile, aggiornabile da te.",
       },
       {
-        titolo: "Controllo e consegna",
+        titolo: "Online e oltre",
         testo:
-          "Prima della pubblicazione controllo il sito su telefono, tablet e computer e ti mostro come aggiornarlo.",
+          "Prima della pubblicazione controllo il sito su telefono, tablet e computer, poi ti mostro come aggiornarlo e resto disponibile anche dopo la consegna.",
       },
     ],
     faqs: [
       {
         question: "Quanto costa?",
         answer:
-          "Dipende da contenuti e funzioni: dopo la prima consulenza, che è gratuita, ricevi un preventivo scritto con tutto quello che è incluso e i costi annuali indicati chiaramente. Per orientarti, nella pagina Pacchetti trovi cosa include ciascuna soluzione.",
+          "Il prezzo dipende soprattutto da tre cose: quante pagine e contenuti servono, le funzioni richieste (blog, prenotazioni, e-commerce, aree riservate) e se testi e foto sono già pronti o vanno preparati. Dopo la consulenza gratuita di 15 minuti ricevi un preventivo scritto con tutto quello che è incluso e i costi annuali di dominio e hosting, senza voci a sorpresa. Cosa fa salire o scendere il prezzo lo spiego nell'articolo del blog \"Quanto costa un sito web\".",
       },
       {
         question: "Quanto tempo serve?",

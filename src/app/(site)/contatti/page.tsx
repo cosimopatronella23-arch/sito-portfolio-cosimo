@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { buildMetadata, SITE_URL } from "@/lib/seo";
 import { getSiteSettings } from "@/lib/data/settings";
-import { formatPhone, phoneHref, whatsappHref } from "@/lib/phone";
 
 export function generateMetadata(): Metadata {
   return buildMetadata({
@@ -14,12 +13,24 @@ export function generateMetadata(): Metadata {
   });
 }
 
-const linkClass = "link-draw w-max font-medium";
+// Pacchetto scelto in /pacchetti ("Parliamone"): solo nomi noti, mai il
+// testo dell'indirizzo così com'è.
+const PACCHETTI: Record<string, string> = {
+  vetrina: "Sito vetrina",
+  completo: "Sito completo",
+  "su-misura": "Sito con funzioni su misura",
+};
 
-export default async function ContattiPage() {
+export default async function ContattiPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ pacchetto?: string | string[] }>;
+}) {
   const settings = await getSiteSettings();
   const phone = settings.contact_phone;
   const email = settings.contact_email;
+  const { pacchetto } = await searchParams;
+  const scelto = typeof pacchetto === "string" ? PACCHETTI[pacchetto] : undefined;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -43,6 +54,7 @@ export default async function ContattiPage() {
         text="Raccontami cosa stai costruendo: ti dico come lo farei, senza impegno."
         contactEmail={email}
         contactPhone={phone}
+        defaultMessage={scelto ? `Mi interessa il pacchetto "${scelto}". ` : undefined}
       />
 
       <section
@@ -73,30 +85,11 @@ export default async function ContattiPage() {
         </div>
 
         <dl className="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:col-span-5 lg:col-start-8">
-          {email ? (
-            <div className="flex flex-col gap-2 border-t border-border-strong pt-4">
-              <dt className="text-xs font-semibold tracking-[0.12em] text-foreground-muted uppercase">Email</dt>
-              <dd className="break-all">
-                <a href={`mailto:${email}`} data-cursor="link" className={linkClass}>{email}</a>
-              </dd>
-            </div>
-          ) : null}
-          {phone ? (
-            <div className="flex flex-col gap-2 border-t border-border-strong pt-4">
-              <dt className="text-xs font-semibold tracking-[0.12em] text-foreground-muted uppercase">Telefono</dt>
-              <dd className="flex flex-col gap-1">
-                <a href={phoneHref(phone)} data-cursor="link" className={linkClass}>{formatPhone(phone)}</a>
-                <a href={whatsappHref(phone)} data-cursor="link" className={linkClass} target="_blank" rel="noopener noreferrer">
-                  Scrivimi su WhatsApp
-                </a>
-              </dd>
-            </div>
-          ) : null}
+          {/* Email, telefono e WhatsApp sono già nel blocco in alto: qui
+              solo quello che manca. */}
           <div className="flex flex-col gap-2 border-t border-border-strong pt-4">
-            <dt className="text-xs font-semibold tracking-[0.12em] text-foreground-muted uppercase">Sito</dt>
-            <dd>
-              <Link href="/" data-cursor="link" className={linkClass}>cosimopatronella.it</Link>
-            </dd>
+            <dt className="text-xs font-semibold tracking-[0.12em] text-foreground-muted uppercase">Risposta</dt>
+            <dd className="leading-relaxed">Di solito in giornata, dal lunedì al venerdì.</dd>
           </div>
           <div className="flex flex-col gap-2 border-t border-border-strong pt-4">
             <dt className="text-xs font-semibold tracking-[0.12em] text-foreground-muted uppercase">Dove</dt>

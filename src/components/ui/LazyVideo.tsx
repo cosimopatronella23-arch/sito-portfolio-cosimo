@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import clsx from "clsx";
 
 /**
  * Video muto in loop che non pesa sul caricamento della pagina: il file
@@ -12,16 +13,23 @@ export function LazyVideo({
   src,
   className,
   eager = false,
+  reserve = false,
 }: {
   src: string;
   className?: string;
   eager?: boolean;
+  /** Video ad altezza libera: finché non è pronto tiene uno spazio 16:9
+   *  chiaro, invece di un riquadro nero o vuoto. */
+  reserve?: boolean;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [near, setNear] = useState(eager);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const video = ref.current;
+    // Già pronto prima che React si agganci (video in cache).
+    if (video && video.readyState >= 2) setReady(true);
     if (!video || typeof IntersectionObserver === "undefined") {
       setNear(true);
       return;
@@ -59,7 +67,13 @@ export function LazyVideo({
       playsInline
       preload={near ? "auto" : "none"}
       aria-hidden="true"
-      className={className}
+      onLoadedData={() => setReady(true)}
+      className={clsx(
+        className,
+        "bg-surface transition-opacity duration-500",
+        ready ? "opacity-100" : "opacity-60",
+        reserve && !ready && "aspect-video",
+      )}
     />
   );
 }

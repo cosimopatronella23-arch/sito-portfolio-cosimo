@@ -5,6 +5,7 @@ import { ClosingCta } from "@/components/sections/ClosingCta";
 import { normalizeHeadings } from "@/lib/html";
 import { serviceJsonLd } from "@/lib/seo";
 import type { BlogPost, Project, ServicePage } from "@/lib/types";
+import { Button } from "@/components/ui/Button";
 import { LETTURE_SERVIZI, SERVIZI_EXTRA } from "@/content/servizi";
 
 /**
@@ -99,6 +100,11 @@ export function ServicePageView({
             ) : null}
           </div>
         ) : null}
+
+        {/* Azione subito sotto l'introduzione, senza arrivare in fondo. */}
+        <Button href="/contatti" size="lg" arrow className="mt-10 w-full justify-between sm:w-max">
+          Prima consulenza gratuita
+        </Button>
       </header>
 
       {extra ? (
