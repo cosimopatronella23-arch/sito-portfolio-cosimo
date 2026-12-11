@@ -4,8 +4,8 @@ import { WorkGrid } from "@/components/project/WorkGrid";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { normalizeHeadings } from "@/lib/html";
 import { serviceJsonLd } from "@/lib/seo";
-import type { Project, ServicePage } from "@/lib/types";
-import { SERVIZI_EXTRA } from "@/content/servizi";
+import type { BlogPost, Project, ServicePage } from "@/lib/types";
+import { LETTURE_SERVIZI, SERVIZI_EXTRA } from "@/content/servizi";
 
 /**
  * Pagina di un servizio. Usata sia dalla pagina pubblica sia
@@ -17,12 +17,18 @@ import { SERVIZI_EXTRA } from "@/content/servizi";
 export function ServicePageView({
   service: original,
   projects,
+  posts = [],
   contactPhone,
 }: {
   service: ServicePage;
   projects: Project[];
+  /** Articoli pubblicati: da qui si prendono le letture collegate. */
+  posts?: BlogPost[];
   contactPhone?: string;
 }) {
+  const letture = (LETTURE_SERVIZI[original.slug] ?? [])
+    .map((slug) => posts.find((p) => p.slug === slug))
+    .filter((p): p is BlogPost => Boolean(p));
   // Scheda specifica del servizio (src/content/servizi.ts): sostituisce i
   // blocchi generici e le FAQ ripetute tra le pagine.
   const extra = SERVIZI_EXTRA[original.slug];
@@ -218,6 +224,46 @@ export function ServicePageView({
             Alcuni lavori.
           </h2>
           <WorkGrid projects={projects} showNew={false} />
+        </section>
+      ) : null}
+
+      {letture.length ? (
+        <section
+          aria-labelledby="da-leggere"
+          className="theme-ink container-px grid grid-cols-1 gap-10 py-20 sm:py-28 lg:grid-cols-12 lg:gap-6"
+        >
+          <h2
+            id="da-leggere"
+            className="font-display text-[clamp(2.25rem,5vw,4rem)] leading-[0.95] font-bold tracking-[-0.04em] lg:col-span-4"
+          >
+            Da leggere.
+          </h2>
+          <ul className="border-b border-border-strong lg:col-span-7 lg:col-start-6">
+            {letture.map((post) => (
+              <li key={post.slug} className="border-t border-border-strong">
+                <Link
+                  href={`/blog/${post.slug}`}
+                  data-cursor="link"
+                  className="group flex items-start justify-between gap-6 py-6"
+                >
+                  <span className="flex flex-col gap-2">
+                    <span className="text-lg font-semibold transition-colors group-hover:text-accent">
+                      {post.title}
+                    </span>
+                    <span className="max-w-2xl leading-relaxed text-foreground-muted">
+                      {post.excerpt}
+                    </span>
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="mt-0.5 flex size-9 shrink-0 items-center justify-center border border-foreground text-lg leading-none transition-[transform,background-color,color] duration-300 group-hover:translate-x-1 group-hover:bg-foreground group-hover:text-background"
+                  >
+                    &rarr;
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
       ) : null}
 

@@ -271,3 +271,32 @@ export const SERVIZI_EXTRA: Record<string, ServiceExtra> = {
     sostituisce: [],
   },
 };
+
+/**
+ * Articoli del blog collegati a ogni servizio, in ordine di importanza
+ * (slug). Compaiono in fondo alla pagina servizio come "Da leggere": danno
+ * a chi legge una risposta in più e a Google i collegamenti tra servizio e
+ * articoli. Gli articoli non pubblicati vengono saltati da soli.
+ */
+export const LETTURE_SERVIZI: Record<string, string[]> = {
+  "realizzazione-siti-web": [
+    "quanto-costa-un-sito-web",
+    "quanto-tempo-fare-sito-web",
+    "sito-vetrina-o-ecommerce",
+    "sito-associazione-culturale",
+  ],
+  "gestione-siti-formazione": [
+    "manutenzione-sito-web-dopo-consegna",
+    "quando-rifare-sito-web",
+    "banner-cookie-cosa-accetti-davvero",
+  ],
+  seo: [
+    "ia-cambia-ricerca-online-seo-piccolo-sito",
+    "quando-rifare-sito-web",
+    "sito-web-o-social-media",
+  ],
+  "grafica-identita-visiva": [
+    "apple-prezzo-home-page-comunicazione",
+    "sito-web-o-social-media",
+  ],
+};

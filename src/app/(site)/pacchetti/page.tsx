@@ -183,6 +183,10 @@ export default async function PacchettiPage() {
           <Link href="/blog/quanto-costa-un-sito-web" className="link-draw font-medium text-foreground">
             quanto costa un sito web
           </Link>
+          . E uno su{" "}
+          <Link href="/blog/quanto-tempo-fare-sito-web" className="link-draw font-medium text-foreground">
+            quanto tempo serve per fare un sito
+          </Link>
           .
         </p>
       </section>

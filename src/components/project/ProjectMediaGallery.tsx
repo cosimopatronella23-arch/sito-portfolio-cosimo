@@ -9,6 +9,7 @@ import {
 } from "framer-motion";
 import Image from "next/image";
 import { CoverImage } from "@/components/ui/CoverImage";
+import { LazyVideo } from "@/components/ui/LazyVideo";
 import { isVideoUrl } from "@/lib/isVideoUrl";
 import { GallerySlideshow } from "./GallerySlideshow";
 import type { GalleryItem } from "@/lib/types";
@@ -82,14 +83,7 @@ function CroppedGalleryMedia({
         className="h-full w-full scale-110"
       >
         {isVideoUrl(src) ? (
-          <video
-            src={src}
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="h-full w-full object-cover"
-          />
+          <LazyVideo src={src} className="h-full w-full object-cover" />
         ) : (
           <CoverImage
             src={src}
@@ -120,14 +114,7 @@ function FullGalleryMedia({
 }) {
   if (isVideoUrl(src)) {
     return (
-      <video
-        src={src}
-        autoPlay
-        muted
-        loop
-        playsInline
-        className="h-auto w-full"
-      />
+      <LazyVideo src={src} className="h-auto w-full" />
     );
   }
 
