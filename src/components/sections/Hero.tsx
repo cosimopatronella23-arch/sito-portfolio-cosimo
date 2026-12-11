@@ -57,15 +57,12 @@ export function Hero({
       <p className="sr-only">{content.hero_subtitle}</p>
 
       <div className="container-px pointer-events-none relative z-10 flex h-full flex-col justify-end pb-7 sm:pb-12">
-        <motion.p
-          variants={fadeUp}
-          initial={reduce ? false : "hidden"}
-          animate="visible"
-          custom={0}
-          className="mb-5 text-[10px] font-medium tracking-[0.1em] text-foreground-muted uppercase sm:mb-7 sm:text-xs sm:tracking-[0.14em]"
-        >
+        {/* Animazione in CSS e non con framer-motion: parte appena la
+            pagina si disegna, senza aspettare gli script. È il primo testo
+            che Google misura (LCP), quindi non deve restare invisibile. */}
+        <p className="mb-5 text-[10px] font-medium tracking-[0.1em] text-foreground-muted uppercase motion-safe:animate-[hero-in_0.7s_cubic-bezier(0.22,1,0.36,1)_0.2s_both] sm:mb-7 sm:text-xs sm:tracking-[0.14em]">
           {eyebrow}
-        </motion.p>
+        </p>
         {/* Due righe su telefono ("...web design." / "Senza fronzoli."),
             tre su computer come nella composizione scelta. Gli "a capo"
             scritti in /admin qui diventano spazi. */}

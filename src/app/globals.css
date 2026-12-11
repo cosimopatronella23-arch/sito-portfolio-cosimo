@@ -389,6 +389,14 @@ a:focus-visible > .link-draw {
 }
 
 /* Ingresso del banner cookie: sale dal basso. */
+/* Riga sopra il titolo della homepage: sale e compare (vedi Hero.tsx). */
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
 @keyframes cookie-in {
   from {
     opacity: 0;

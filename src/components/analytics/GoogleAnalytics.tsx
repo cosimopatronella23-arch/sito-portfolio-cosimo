@@ -117,7 +117,7 @@ export function GoogleAnalytics({
         <div
           role="dialog"
           aria-label="Consenso cookie"
-          className="theme-paper fixed inset-x-3 bottom-3 z-[100] flex flex-col gap-4 border-2 border-foreground bg-background p-5 text-foreground motion-safe:animate-[cookie-in_0.5s_cubic-bezier(0.22,1,0.36,1)] sm:inset-x-auto sm:bottom-6 sm:left-6 sm:max-w-sm sm:p-6"
+          className="theme-paper fixed inset-x-3 bottom-3 z-[100] flex flex-col gap-3 border-2 border-foreground bg-background p-4 text-foreground sm:gap-4 motion-safe:animate-[cookie-in_0.5s_cubic-bezier(0.22,1,0.36,1)] sm:inset-x-auto sm:bottom-6 sm:left-6 sm:max-w-sm sm:p-6"
         >
           <div className="flex items-start gap-3">
             <span aria-hidden="true" className="mt-1 size-3.5 shrink-0 rounded-full bg-accent" />
@@ -130,11 +130,11 @@ export function GoogleAnalytics({
                 sei. Parte solo se accetti; se rifiuti, il sito funziona
                 uguale.
               </p>
-              <p className="flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold tracking-[0.06em] uppercase">
-                <Link href="/blog/banner-cookie-cosa-accetti-davvero" className="link-draw">
+              <p className="flex flex-wrap gap-x-4 text-xs font-semibold tracking-[0.06em] uppercase">
+                <Link href="/blog/banner-cookie-cosa-accetti-davvero" className="link-draw py-1">
                   Perché te lo chiedo
                 </Link>
-                <Link href="/cookie-policy" className="link-draw">
+                <Link href="/cookie-policy" className="link-draw py-1">
                   Cookie policy
                 </Link>
               </p>
