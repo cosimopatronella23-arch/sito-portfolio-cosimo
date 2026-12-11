@@ -82,9 +82,11 @@ export default async function ChiSonoPage() {
               Italia.
             </p>
             <p className="max-w-2xl text-lg leading-relaxed text-foreground-muted">
-              Lavoro da solo, dall&apos;idea al lancio: chi mi scrive parla
-              con la stessa persona che progetta, sviluppa e pubblica il sito.
-              Niente passaggi di mano, niente template comprati e riempiti.
+              Chi mi scrive parla direttamente con chi progetta, sviluppa e
+              pubblica il sito, dall&apos;idea al lancio. Niente passaparola,
+              niente dieci persone in copia, niente template comprati e
+              riempiti. E quando il progetto lo chiede, lavoro volentieri
+              insieme ad agenzie e altri professionisti.
             </p>
           </div>
         </div>

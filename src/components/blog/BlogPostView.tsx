@@ -133,8 +133,8 @@ export function BlogPostView({
               <p className="text-sm font-medium">Web &amp; Graphic Designer</p>
               <p className="leading-relaxed text-foreground-muted">
                 Progetto siti web su misura e identità visive a Roma, tra
-                Taranto e Grottaglie e da remoto. Lavoro da solo,
-                dall&apos;idea al lancio.{" "}
+                Taranto e Grottaglie e da remoto. Parli sempre direttamente
+                con chi fa il progetto, dall&apos;idea al lancio.{" "}
                 <Link href="/chi-sono" className="link-draw font-medium text-foreground">
                   Chi sono
                 </Link>
